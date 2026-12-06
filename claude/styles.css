@@ -1253,19 +1253,13 @@ input:focus, input:focus-visible { outline: none; }
   .incognito-note { font-size: 14px; }
   .chips {
     order: 2;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    width: calc(100% + 24px);
-    margin: 0 -12px 10px;
-    padding: 2px 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0 0 12px;
   }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { height: 34px; padding: 0 12px 0 10px; background: var(--bg-100); flex-shrink: 0; }
+  .chip { height: 34px; padding: 0 12px 0 10px; background: var(--bg-100); }
   .suggestions { order: 2; margin: 0 0 10px; max-height: 40dvh; overflow-y: auto; }
   .sugg-item { padding: 13px 14px; font-size: 15px; }
   .hero > .composer { order: 3; }
