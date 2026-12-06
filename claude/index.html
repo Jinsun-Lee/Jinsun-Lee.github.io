@@ -2,93 +2,138 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jinsun" />
   <title>Jinsun</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="spark" viewBox="0 0 100 100"><path fill="currentColor" d="M55.6 50L52.5 4A2.5 2.5 0 0 0 47.5 4L44.4 50ZM54.75 52.97L73.85 16.55A2.5 2.5 0 0 0 69.61 13.91L45.25 47.03ZM52.54 54.99L91.23 31.8A2.5 2.5 0 0 0 88.96 27.34L47.46 45.01ZM49.61 55.59L89.73 55.28A2.5 2.5 0 0 0 90.08 50.3L50.39 44.41ZM46.95 54.7L87.22 77.15A2.5 2.5 0 0 0 89.94 72.96L53.05 45.3ZM44.97 52.45L66.16 88.85A2.5 2.5 0 0 0 70.66 86.65L55.03 47.55ZM44.42 49.51L43.59 94.61A2.5 2.5 0 0 0 48.57 95.05L55.58 50.49ZM45.47 46.71L24.47 80.89A2.5 2.5 0 0 0 28.51 83.83L54.53 53.29ZM47.72 44.88L6.96 66.43A2.5 2.5 0 0 0 8.99 70.99L52.28 55.12ZM50.59 44.43L9.49 43.23A2.5 2.5 0 0 0 8.96 48.2L49.41 55.57ZM53.29 45.47L15.06 21.53A2.5 2.5 0 0 0 12.12 25.57L46.71 54.53ZM55.12 47.72L36.01 12.44A2.5 2.5 0 0 0 31.45 14.48L44.88 52.28Z"/></symbol>
+<body data-view="home">
+  <!-- Icon sprite -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 100 100"><path fill="currentColor" stroke="none" d="M55.6 50L52.5 4A2.5 2.5 0 0 0 47.5 4L44.4 50ZM54.75 52.97L73.85 16.55A2.5 2.5 0 0 0 69.61 13.91L45.25 47.03ZM52.54 54.99L91.23 31.8A2.5 2.5 0 0 0 88.96 27.34L47.46 45.01ZM49.61 55.59L89.73 55.28A2.5 2.5 0 0 0 90.08 50.3L50.39 44.41ZM46.95 54.7L87.22 77.15A2.5 2.5 0 0 0 89.94 72.96L53.05 45.3ZM44.97 52.45L66.16 88.85A2.5 2.5 0 0 0 70.66 86.65L55.03 47.55ZM44.42 49.51L43.59 94.61A2.5 2.5 0 0 0 48.57 95.05L55.58 50.49ZM45.47 46.71L24.47 80.89A2.5 2.5 0 0 0 28.51 83.83L54.53 53.29ZM47.72 44.88L6.96 66.43A2.5 2.5 0 0 0 8.99 70.99L52.28 55.12ZM50.59 44.43L9.49 43.23A2.5 2.5 0 0 0 8.96 48.2L49.41 55.57ZM53.29 45.47L15.06 21.53A2.5 2.5 0 0 0 12.12 25.57L46.71 54.53ZM55.12 47.72L36.01 12.44A2.5 2.5 0 0 0 31.45 14.48L44.88 52.28Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H9l2 2h6.5A2.5 2.5 0 0 1 20 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/></symbol>
+    <symbol id="i-artifact" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.5h16M9.5 20V9.5"/></symbol>
+    <symbol id="i-customize" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m17 16 4-4-4-4M7 8l-4 4 4 4M14 5l-4 14"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.6 0 3.4 2.6 6 6 6 .9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.7c2.8 0 5-2.2 5-5 0-3.3-3-5.3-6.6-5.3Z"/><circle cx="7.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.4" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h11"/></symbol>
+    <symbol id="i-newchat" viewBox="0 0 24 24"><path d="M12 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4Z"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v7l-2.4-1.6L14.2 17 12 15.4 9.8 17l-2.4-1.6L5 17z"/><circle cx="9.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5"/></symbol>
+    <symbol id="i-chev-updown" viewBox="0 0 24 24"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2" style="fill:var(--bg-000)"/><circle cx="15" cy="16" r="2.2" style="fill:var(--bg-000)"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M5 10v4M9 7v10M13 4.5v15M17 8v8M21 11v2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 13v5.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V13M16 7l-4-4-4 4M12 3v12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 5 5 9-10.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 10v10H4.5A1.5 1.5 0 0 1 3 18.5v-7A1.5 1.5 0 0 1 4.5 10ZM7 10l4-7a2.5 2.5 0 0 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.5 20H7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 14V4h2.5A1.5 1.5 0 0 1 21 5.5v7a1.5 1.5 0 0 1-1.5 1.5ZM17 14l-4 7a2.5 2.5 0 0 1-2.5-2.5V15H5.3a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.5 4H17"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20l1.5-4Z"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.8 11.5A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.5-7.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.5-2h4.4l1.5 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6 2.9 5 3.2 5 3.2a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 3.6 9.6c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><path d="M8.5 4h7l5 8.5-3.5 6h-10l-3.5-6Z"/><path d="M8.5 4l5 8.5h7M3.5 12.5h10L10 18.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.5 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.5-3.5-8.5s1.1-5.9 3.5-8.5Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M10 16l-4-4 4-4M6 12h9"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17.5 3 8l5 3.5L12 5l4 6.5L21 8l-1 9.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h8M16.5 4a2.1 2.1 0 0 1 3 3L7.5 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v3.5a5 5 0 0 1-10 0ZM12 15.5V21"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM7 2.5V5M11 2.5V5"/></symbol>
   </svg>
 
   <div class="app">
     <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="사이드바">
       <div class="sidebar-top">
         <a class="brand" href="#/">Claude</a>
-        <div class="brand-actions">
-          <button class="icon-btn" id="toggleSidebar" title="사이드바 접기" data-tip="사이드바 열기">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg>
-          </button>
-        </div>
+        <button class="icon-btn" id="toggleSidebar" aria-label="사이드바 접기" data-tooltip="사이드바 접기" data-tooltip-side="right">
+          <svg><use href="#i-sidebar"/></svg>
+        </button>
       </div>
 
-      <div class="sidebar-scroll">
+      <div class="sidebar-scroll" id="sidebarScroll">
         <nav class="nav">
-          <a class="nav-item new-chat" href="#/" data-route="home" data-tip="새 채팅">
-            <span class="new-chat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg></span>
+          <a class="nav-item new-chat" href="#/" data-route="home" data-tooltip="새 채팅" data-tooltip-rail>
+            <span class="new-chat-icon"><svg><use href="#i-plus"/></svg></span>
             <span class="label">새 채팅</span>
           </a>
-          <a class="nav-item" href="#" data-tip="검색">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="20" y1="20" x2="15.8" y2="15.8"/></svg>
-            <span class="label">검색</span>
+          <button class="nav-item" type="button" data-action="search" data-tooltip="검색" data-tooltip-rail>
+            <svg><use href="#i-search"/></svg><span class="label">검색</span>
+          </button>
+          <a class="nav-item" href="#/recents" data-route="recents" data-tooltip="채팅" data-tooltip-rail>
+            <svg><use href="#i-chat"/></svg><span class="label">채팅</span>
           </a>
-          <a class="nav-item" href="#" data-tip="채팅">
-            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>
-            <span class="label">채팅</span>
+          <a class="nav-item" href="#/projects" data-route="projects" data-tooltip="프로젝트" data-tooltip-rail>
+            <svg><use href="#i-folder"/></svg><span class="label">프로젝트</span>
           </a>
-          <a class="nav-item" href="#" data-tip="프로젝트">
-            <svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H9l2 2h6.5A2.5 2.5 0 0 1 20 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"/></svg>
-            <span class="label">프로젝트</span>
+          <a class="nav-item" href="#/artifacts" data-route="artifacts" data-tooltip="아티팩트" data-tooltip-rail>
+            <svg><use href="#i-artifact"/></svg><span class="label">아티팩트</span>
           </a>
-          <a class="nav-item" href="#" data-tip="아티팩트">
-            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.5h16"/><path d="M9.5 20V9.5"/></svg>
-            <span class="label">아티팩트</span>
-          </a>
-          <a class="nav-item" href="#" data-tip="사용자 지정">
-            <svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/></svg>
-            <span class="label">사용자 지정</span>
-          </a>
+          <button class="nav-item" type="button" data-action="soon" data-tooltip="사용자 지정" data-tooltip-rail>
+            <svg><use href="#i-customize"/></svg><span class="label">사용자 지정</span>
+          </button>
         </nav>
 
         <div class="nav-label">제품</div>
         <nav class="nav">
-          <a class="nav-item" href="#" data-tip="코드">
-            <svg viewBox="0 0 24 24"><path d="m17 16 4-4-4-4"/><path d="m7 8-4 4 4 4"/><path d="m14 5-4 14"/></svg>
-            <span class="label">코드</span>
-          </a>
-          <a class="nav-item" href="#" data-tip="디자인">
-            <svg viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.6 0 3.4 2.6 6 6 6 .9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h1.7c2.8 0 5-2.2 5-5 0-3.3-3-5.3-6.6-5.3Z"/><circle cx="7.6" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.2" cy="7.4" r=".9" fill="currentColor" stroke="none"/></svg>
-            <span class="label">디자인</span>
-          </a>
+          <button class="nav-item" type="button" data-action="soon" data-tooltip="코드" data-tooltip-rail>
+            <svg><use href="#i-code"/></svg><span class="label">코드</span>
+          </button>
+          <button class="nav-item" type="button" data-action="soon" data-tooltip="디자인" data-tooltip-rail>
+            <svg><use href="#i-palette"/></svg><span class="label">디자인</span>
+          </button>
         </nav>
 
-        <div class="nav-label">즐겨찾기</div>
-        <nav class="nav" id="favList"></nav>
+        <div class="conv-section">
+          <div class="nav-label">즐겨찾기</div>
+          <nav class="nav" id="favList"></nav>
 
-        <div class="nav-label">최근 항목</div>
-        <nav class="nav" id="recentList"></nav>
+          <div class="nav-label">최근 항목</div>
+          <nav class="nav" id="recentList"></nav>
+          <a class="nav-item see-all" href="#/recents"><span class="label">모든 채팅 보기</span><svg><use href="#i-chev-right"/></svg></a>
+        </div>
       </div>
 
       <div class="sidebar-bottom">
-        <button class="user-chip" type="button" data-tip="진선 · 맥스 플랜">
+        <button class="user-chip" type="button" id="userChip" aria-haspopup="menu" data-tooltip="진선 · 맥스 플랜" data-tooltip-rail>
           <img class="avatar" src="pink_octopus.jpg" alt="" aria-hidden="true" />
           <span class="user-text">
             <span class="user-name">진선</span>
             <span class="plan">맥스 플랜</span>
           </span>
-          <svg class="chev" viewBox="0 0 24 24"><polyline points="8 10 12 6 16 10"/><polyline points="8 14 12 18 16 14"/></svg>
+          <svg class="chev"><use href="#i-chev-updown"/></svg>
         </button>
-        <button class="icon-btn user-download" title="앱 및 확장 프로그램 받기">
-          <svg viewBox="0 0 24 24"><path d="M12 4v10"/><polyline points="8 10.5 12 14.5 16 10.5"/><line x1="5" y1="19" x2="19" y2="19"/></svg>
+        <button class="icon-btn user-download" type="button" data-action="soon" aria-label="앱 및 확장 프로그램 받기" data-tooltip="앱 및 확장 프로그램 받기">
+          <svg><use href="#i-download"/></svg>
         </button>
       </div>
     </aside>
@@ -96,117 +141,102 @@
     <div class="backdrop" id="backdrop"></div>
 
     <!-- Main -->
-    <main class="main">
-      <button class="mobile-toggle icon-btn" id="mobileToggle" title="사이드바 열기">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg>
-      </button>
-      <button class="ghost-btn icon-btn" title="시크릿 채팅">
-        <svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v7l-2.4-1.6L14.2 17 12 15.4 9.8 17l-2.4-1.6L5 17z"/><circle cx="9.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/></svg>
-      </button>
+    <main class="main" id="main">
+      <header class="topbar" id="topbar">
+        <div class="tb-left">
+          <button class="icon-btn tb-menu" id="mobileToggle" aria-label="사이드바 열기">
+            <svg><use href="#i-menu"/></svg>
+          </button>
+        </div>
+        <div class="tb-center">
+          <button class="chat-title-btn" id="chatTitleBtn" aria-haspopup="menu">
+            <span id="chatHeaderTitle"></span>
+            <svg><use href="#i-chev-down"/></svg>
+          </button>
+          <span class="tb-page-title" id="tbPageTitle"></span>
+        </div>
+        <div class="tb-right">
+          <button class="chat-share" id="shareBtn" type="button">
+            <svg><use href="#i-share"/></svg><span>공유</span>
+          </button>
+          <button class="icon-btn ghost-btn" id="ghostBtn" type="button" aria-pressed="false" aria-label="시크릿 채팅" data-tooltip="시크릿 채팅">
+            <svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v7l-2.4-1.6L14.2 17 12 15.4 9.8 17l-2.4-1.6L5 17z"/><circle cx="9.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="9.7" r=".9" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <a class="icon-btn tb-new" href="#/" aria-label="새 채팅">
+            <svg><use href="#i-newchat"/></svg>
+          </a>
+        </div>
+      </header>
 
       <!-- Home -->
       <section class="view view-home" data-view="home">
         <div class="hero">
-
-          <h1 class="greeting">
-            <svg class="spark" aria-hidden="true"><use href="#spark"/></svg>
-            <span id="greetingText">진선 님, 다시 오셨네요!</span>
-          </h1>
+          <div class="hero-head">
+            <h1 class="greeting">
+              <svg class="spark" aria-hidden="true"><use href="#spark"/></svg>
+              <svg class="ghost-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ghost"/></svg>
+              <span id="greetingText"></span>
+            </h1>
+            <p class="incognito-note">시크릿 채팅은 채팅 기록에 저장되지 않으며 메모리를 만드는 데 사용되지 않아요.</p>
+          </div>
 
           <div class="composer" data-composer>
-            <div class="composer-input" id="composerInput" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="오늘 어떤 도움을 드릴까요?"></div>
+            <div class="composer-input" id="composerInput" contenteditable="true" role="textbox" aria-multiline="true" aria-label="메시지 입력" enterkeyhint="send" data-placeholder="오늘 어떤 도움을 드릴까요?"></div>
             <div class="composer-bottom">
               <div class="composer-left">
-                <button class="tool-btn" title="파일 및 기타 추가">
-                  <svg viewBox="0 0 24 24"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
-                </button>
-                <button class="tool-btn" title="검색 및 도구">
-                  <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.2" fill="var(--bg-000)"/><circle cx="15" cy="16" r="2.2" fill="var(--bg-000)"/></svg>
-                </button>
-                <button class="tool-btn" title="확장 사고">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><polyline points="12 7.5 12 12 15 14"/></svg>
-                </button>
+                <button class="tool-btn" type="button" data-tool="plus" aria-label="파일 및 기타 추가" data-tooltip="파일 및 기타 추가"><svg><use href="#i-plus"/></svg></button>
+                <button class="tool-btn" type="button" data-tool="tools" aria-label="검색 및 도구" data-tooltip="검색 및 도구"><svg><use href="#i-sliders"/></svg></button>
+                <button class="tool-btn" type="button" data-tool="thinking" aria-pressed="false" aria-label="확장 사고" data-tooltip="확장 사고"><svg><use href="#i-clock"/></svg></button>
               </div>
               <div class="composer-right">
-                <button class="model-select">
+                <button class="model-select" type="button" data-tool="model" aria-haspopup="menu">
                   <span class="model-name">Opus 4.8</span>
                   <span class="model-tier">High</span>
-                  <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/></svg>
+                  <svg><use href="#i-chev-down"/></svg>
                 </button>
-                <button class="send-btn" title="음성 모드" data-send>
-                  <svg class="i-voice" viewBox="0 0 24 24"><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="7" x2="9" y2="17"/><line x1="13" y1="4.5" x2="13" y2="19.5"/><line x1="17" y1="8" x2="17" y2="16"/><line x1="21" y1="11" x2="21" y2="13"/></svg>
-                  <svg class="i-send" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5.5"/><polyline points="6 11 12 5 18 11"/></svg>
+                <button class="send-btn" type="button" data-send aria-label="음성 모드">
+                  <svg class="i-voice"><use href="#i-voice"/></svg>
+                  <svg class="i-send"><use href="#i-arrow-up"/></svg>
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="chips">
-            <button class="chip">
-              <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
-              전략 수립
-            </button>
-            <button class="chip">
-              <svg viewBox="0 0 24 24"><path d="m17 16 4-4-4-4"/><path d="m7 8-4 4 4 4"/><path d="m14 5-4 14"/></svg>
-              코드
-            </button>
-            <button class="chip">
-              <svg viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 4a2.1 2.1 0 0 1 3 3L7.5 19l-4 1 1-4Z"/></svg>
-              작성하기
-            </button>
-            <button class="chip">
-              <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg>
-              학습하기
-            </button>
-            <button class="chip">
-              <svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><line x1="7" y1="2.5" x2="7" y2="5"/><line x1="11" y1="2.5" x2="11" y2="5"/></svg>
-              일상생활
-            </button>
+          <div class="chips" id="chips">
+            <button class="chip" type="button" data-cat="strategy"><svg><use href="#i-trend"/></svg>전략 수립</button>
+            <button class="chip" type="button" data-cat="code"><svg><use href="#i-code"/></svg>코드</button>
+            <button class="chip" type="button" data-cat="write"><svg><use href="#i-pen"/></svg>작성하기</button>
+            <button class="chip" type="button" data-cat="learn"><svg><use href="#i-cap"/></svg>학습하기</button>
+            <button class="chip" type="button" data-cat="life"><svg><use href="#i-cup"/></svg>일상생활</button>
           </div>
+
+          <div class="suggestions" id="suggestions" hidden></div>
         </div>
       </section>
 
       <!-- Chat -->
       <section class="view view-chat" data-view="chat" hidden>
-        <header class="chat-header">
-          <button class="chat-title-btn">
-            <span id="chatHeaderTitle"></span>
-            <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/></svg>
-          </button>
-          <button class="chat-share" title="공유">
-            <svg viewBox="0 0 24 24"><path d="M4 13v5.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V13"/><polyline points="16 7 12 3 8 7"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            공유
-          </button>
-        </header>
-
         <div class="chat-scroll" id="chatScroll">
           <div class="chat" id="chatThread"></div>
         </div>
-
         <div class="chat-composer">
           <div class="composer" data-composer>
-            <div class="composer-input" id="chatInput" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="진선에게 무엇이든 물어보세요"></div>
+            <div class="composer-input" id="chatInput" contenteditable="true" role="textbox" aria-multiline="true" aria-label="메시지 입력" enterkeyhint="send" data-placeholder="진선에게 무엇이든 물어보세요"></div>
             <div class="composer-bottom">
               <div class="composer-left">
-                <button class="tool-btn" title="파일 및 기타 추가">
-                  <svg viewBox="0 0 24 24"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
-                </button>
-                <button class="tool-btn" title="검색 및 도구">
-                  <svg viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.2" fill="var(--bg-000)"/><circle cx="15" cy="16" r="2.2" fill="var(--bg-000)"/></svg>
-                </button>
-                <button class="tool-btn" title="확장 사고">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><polyline points="12 7.5 12 12 15 14"/></svg>
-                </button>
+                <button class="tool-btn" type="button" data-tool="plus" aria-label="파일 및 기타 추가" data-tooltip="파일 및 기타 추가"><svg><use href="#i-plus"/></svg></button>
+                <button class="tool-btn" type="button" data-tool="tools" aria-label="검색 및 도구" data-tooltip="검색 및 도구"><svg><use href="#i-sliders"/></svg></button>
+                <button class="tool-btn" type="button" data-tool="thinking" aria-pressed="false" aria-label="확장 사고" data-tooltip="확장 사고"><svg><use href="#i-clock"/></svg></button>
               </div>
               <div class="composer-right">
-                <button class="model-select">
+                <button class="model-select" type="button" data-tool="model" aria-haspopup="menu">
                   <span class="model-name">Opus 4.8</span>
                   <span class="model-tier">High</span>
-                  <svg viewBox="0 0 24 24"><polyline points="7 10 12 15 17 10"/></svg>
+                  <svg><use href="#i-chev-down"/></svg>
                 </button>
-                <button class="send-btn" title="음성 모드" data-send>
-                  <svg class="i-voice" viewBox="0 0 24 24"><line x1="5" y1="10" x2="5" y2="14"/><line x1="9" y1="7" x2="9" y2="17"/><line x1="13" y1="4.5" x2="13" y2="19.5"/><line x1="17" y1="8" x2="17" y2="16"/><line x1="21" y1="11" x2="21" y2="13"/></svg>
-                  <svg class="i-send" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5.5"/><polyline points="6 11 12 5 18 11"/></svg>
+                <button class="send-btn" type="button" data-send aria-label="음성 모드">
+                  <svg class="i-voice"><use href="#i-voice"/></svg>
+                  <svg class="i-send"><use href="#i-arrow-up"/></svg>
                 </button>
               </div>
             </div>
@@ -214,9 +244,27 @@
           <div class="chat-disclaimer">Claude인 척하지만 진선이 만들었습니다. 응답을 다시 한번 확인해 주세요.</div>
         </div>
       </section>
+
+      <!-- List pages: 채팅 / 프로젝트 / 아티팩트 -->
+      <section class="view view-page" data-view="page" hidden>
+        <div class="page">
+          <div class="page-head">
+            <h1 class="page-title" id="pageTitle"></h1>
+            <button class="btn-primary" type="button" id="pageAction"><svg><use href="#i-plus"/></svg><span></span></button>
+          </div>
+          <label class="page-search">
+            <svg><use href="#i-search"/></svg>
+            <input type="search" id="pageSearch" autocomplete="off" />
+          </label>
+          <div id="pageBody"></div>
+        </div>
+      </section>
     </main>
   </div>
 
+  <div class="layer" id="layer"></div>
+
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
