@@ -3,3 +3,4 @@
 
 ## 미리보기 (v3.0.0)
 ![preview](images/preview_v3.0.0.png)
+![life-theme](images/preview_v3.0.0_life-theme.png)
