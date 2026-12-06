@@ -1,10 +1,3 @@
-const AVATAR_URL =
-  location.hostname === "localhost" || location.hostname === "127.0.0.1"
-    ? "http://localhost:3000/"
-    : "/design.html";
-
-// 디자인: 새 탭으로 3D 앱 열기
-document.getElementById("designLink")?.setAttribute("href", AVATAR_URL);
 const NAME = "진선";
 
 // 인사말 풀 (실제 claude.ai 패턴) — 시간대별, 세션 동안 고정
@@ -188,7 +181,7 @@ greetingEl.textContent = pickGreeting();
 const favList = document.getElementById("favList");
 const recentList = document.getElementById("recentList");
 function navItemHTML(c) {
-  return `<a class="nav-item conv" href="#/c/${c.slug}" data-slug="${c.slug}"><span>${c.title}</span></a>`;
+  return `<a class="nav-item conv" href="#/c/${c.slug}" data-slug="${c.slug}"><span class="label">${c.title}</span></a>`;
 }
 favList.innerHTML = favorites.map(navItemHTML).join("");
 recentList.innerHTML = recents.map(navItemHTML).join("");
@@ -197,11 +190,42 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+const ICONS = {
+  copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7"/></svg>',
+  up: '<svg viewBox="0 0 24 24"><path d="M7 10v10H4.5A1.5 1.5 0 0 1 3 18.5v-7A1.5 1.5 0 0 1 4.5 10Z"/><path d="M7 10l4-7a2.5 2.5 0 0 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.5 20H7"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M17 14V4h2.5A1.5 1.5 0 0 1 21 5.5v7a1.5 1.5 0 0 1-1.5 1.5Z"/><path d="M17 14l-4 7a2.5 2.5 0 0 1-2.5-2.5V15H5.3a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.5 4H17"/></svg>',
+  retry: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><polyline points="20 4 20 9 15 9"/></svg>',
+  edit: '<svg viewBox="0 0 24 24"><path d="M16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20l1.5-4Z"/></svg>',
+};
+
+function actionsHTML(role) {
+  const btn = (name, title) => `<button class="icon-btn" data-act="${name}" title="${title}">${ICONS[name]}</button>`;
+  return role === "user"
+    ? `<div class="msg-actions">${btn("retry", "다시 시도")}${btn("edit", "편집")}${btn("copy", "복사")}</div>`
+    : `<div class="msg-actions">${btn("copy", "복사")}${btn("up", "좋은 응답")}${btn("down", "나쁜 응답")}${btn("retry", "다시 시도")}</div>`;
+}
+
 function msgHTML(m) {
   return m.role === "user"
-    ? `<div class="msg user"><div class="bubble">${escapeHtml(m.text)}</div></div>`
-    : `<div class="msg assistant"><div class="md">${escapeHtml(m.text)}</div></div>`;
+    ? `<div class="msg user"><div class="bubble">${escapeHtml(m.text)}</div>${actionsHTML("user")}</div>`
+    : `<div class="msg assistant"><div class="md">${escapeHtml(m.text)}</div>${actionsHTML("assistant")}</div>`;
 }
+
+// 메시지 액션: 복사만 동작 (나머지는 모양만)
+document.getElementById("chatThread").addEventListener("click", (e) => {
+  const btn = e.target.closest('[data-act="copy"]');
+  if (!btn) return;
+  const text = btn.closest(".msg").querySelector(".bubble, .md")?.textContent || "";
+  navigator.clipboard?.writeText(text).then(() => {
+    btn.innerHTML = ICONS.check;
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.innerHTML = ICONS.copy;
+      btn.classList.remove("copied");
+    }, 1500);
+  });
+});
 
 function renderChat(slug) {
   const thread = document.getElementById("chatThread");
@@ -223,6 +247,8 @@ function renderChat(slug) {
   thread.innerHTML = msgs.map(msgHTML).join("");
   const sc = document.getElementById("chatScroll");
   if (sc) sc.scrollTop = 0;
+  document.querySelector(".chat-header")?.classList.remove("scrolled");
+  document.title = `${c.title} - Jinsun`;
 }
 
 function parseHash() {
@@ -243,6 +269,7 @@ function render() {
   document.querySelectorAll(".view").forEach((v) => (v.hidden = v.dataset.view !== route.view));
 
   if (route.view === "chat") renderChat(route.slug);
+  else document.title = "Jinsun";
   setActive(route);
   closeDrawer();
 }
@@ -268,8 +295,16 @@ function openDrawer() {
 
 toggle.addEventListener("click", () => {
   if (isNarrow()) closeDrawer();
-  else sidebar.classList.toggle("collapsed");
+  else {
+    const collapsed = sidebar.classList.toggle("collapsed");
+    toggle.title = collapsed ? "사이드바 열기" : "사이드바 접기";
+    localStorage.setItem("sidebar:collapsed", collapsed ? "1" : "0");
+  }
 });
+if (localStorage.getItem("sidebar:collapsed") === "1" && !isNarrow()) {
+  sidebar.classList.add("collapsed");
+  toggle.title = "사이드바 열기";
+}
 mobileToggle.addEventListener("click", openDrawer);
 backdrop.addEventListener("click", closeDrawer);
 
@@ -280,29 +315,60 @@ render();
 // 미구현 링크: 눌려도 동작 없음
 document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
 
-// 홈 입력창
-const input = document.getElementById("composerInput");
-input.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    const text = input.textContent.trim();
+// 입력창 공통: 텍스트가 있으면 보내기 버튼(주황)으로 전환, Enter/클릭으로 전송
+function setupComposer(input, onSubmit) {
+  const composer = input.closest("[data-composer]");
+  const sendBtn = composer.querySelector("[data-send]");
+  const sync = () => {
+    const hasText = input.textContent.trim().length > 0;
+    if (!hasText && input.innerHTML !== "") input.innerHTML = "";
+    composer.classList.toggle("has-text", hasText);
+    sendBtn.title = hasText ? "메시지 보내기" : "음성 모드";
+  };
+  const submit = () => {
+    const text = input.innerText.trim();
     if (!text) return;
-    console.log("submit:", text);
+    onSubmit(text);
     input.textContent = "";
-  }
+    sync();
+  };
+  input.addEventListener("input", sync);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      submit();
+    }
+  });
+  // 붙여넣기는 일반 텍스트로
+  input.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, text);
+  });
+  sendBtn.addEventListener("click", submit);
+  // 입력창 빈 곳을 눌러도 포커스
+  composer.addEventListener("click", (e) => {
+    if (!e.target.closest("button")) input.focus();
+  });
+  sync();
+}
+
+// 홈 입력창
+setupComposer(document.getElementById("composerInput"), (text) => {
+  console.log("submit:", text);
 });
 
 // 대화 입력창: 보낸 질문을 스레드에 추가 (저장 로직은 추후)
-const chatInput = document.getElementById("chatInput");
-chatInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    const text = chatInput.textContent.trim();
-    if (!text) return;
-    const thread = document.getElementById("chatThread");
-    thread.insertAdjacentHTML("beforeend", msgHTML({ role: "user", text }));
-    chatInput.textContent = "";
-    const sc = document.getElementById("chatScroll");
-    if (sc) sc.scrollTop = sc.scrollHeight;
-  }
+setupComposer(document.getElementById("chatInput"), (text) => {
+  const thread = document.getElementById("chatThread");
+  thread.insertAdjacentHTML("beforeend", msgHTML({ role: "user", text }));
+  const sc = document.getElementById("chatScroll");
+  if (sc) sc.scrollTop = sc.scrollHeight;
+});
+
+// 대화 헤더: 스크롤되면 하단 경계선
+const chatScroll = document.getElementById("chatScroll");
+const chatHeader = document.querySelector(".chat-header");
+chatScroll.addEventListener("scroll", () => {
+  chatHeader.classList.toggle("scrolled", chatScroll.scrollTop > 4);
 });
