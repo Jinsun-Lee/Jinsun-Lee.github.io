@@ -41,7 +41,8 @@
   --scroll-thumb-hover: rgba(31, 30, 29, 0.28);
 
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", "Noto Serif KR", ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif: "Noto Serif KR", ui-serif, Georgia, serif;
+  --font-wordmark: "Source Serif 4", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --r-sm: 6px;
@@ -209,7 +210,7 @@ svg {
 }
 
 .brand {
-  font-family: var(--font-serif);
+  font-family: var(--font-wordmark);
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -499,9 +500,9 @@ body:not([data-view="home"]) .ghost-btn { display: none; }
   justify-content: center;
   gap: 14px;
   font-family: var(--font-serif);
-  font-size: 40px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--text-200);
   text-align: center;
@@ -589,6 +590,8 @@ body.incognito .chips, body.incognito .suggestions { display: none !important; }
 .tool-btn svg { width: 16px; height: 16px; }
 .tool-btn:hover, .tool-btn.open { background: var(--bg-300); border-color: var(--border-400); color: var(--text-100); }
 .tool-btn:active { transform: scale(0.96); }
+.tool-btn:not([data-tool="plus"]) { border-color: transparent; color: var(--text-400); }
+.tool-btn:not([data-tool="plus"]):hover, .tool-btn:not([data-tool="plus"]).open { border-color: transparent; }
 .tool-btn[aria-pressed="true"] { background: var(--accent-2-soft); border-color: transparent; color: var(--accent-2); }
 .tool-btn[aria-pressed="true"]:hover { background: var(--accent-2-soft); color: var(--accent-2); }
 .tool-btn.has-badge::after {
@@ -1166,6 +1169,7 @@ input:focus, input:focus-visible { outline: none; }
 /* Touch devices: no hover-only affordances */
 @media (hover: none) {
   .msg-actions { opacity: 1; }
+  .msg.user .msg-actions { display: none; }
   .conv-more { display: none; }
   .conv-row .nav-item { padding-right: 8px; }
   .greeting:hover .spark { transform: none; }
@@ -1243,8 +1247,9 @@ input:focus, input:focus-visible { outline: none; }
     margin: 0;
     padding: 0 12px calc(10px + var(--safe-bottom));
   }
-  .hero-head { flex: 1; justify-content: center; margin: 0; padding: 0 12px 40px; }
-  .greeting { flex-direction: column; gap: 14px; font-size: 30px; }
+  .hero-head { flex: 1; justify-content: center; margin: 0; padding: 0 12px 12vh; }
+  .greeting { flex-direction: column; gap: 16px; font-size: 28px; line-height: 1.3; }
+  .spark { width: 40px; height: 40px; }
   .incognito-note { font-size: 14px; }
   .chips {
     order: 2;
@@ -1256,9 +1261,11 @@ input:focus, input:focus-visible { outline: none; }
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { height: 36px; padding: 0 14px 0 12px; background: var(--bg-000); flex-shrink: 0; }
+  .chip { height: 34px; padding: 0 12px 0 10px; background: var(--bg-100); flex-shrink: 0; }
   .suggestions { order: 2; margin: 0 0 10px; max-height: 40dvh; overflow-y: auto; }
   .sugg-item { padding: 13px 14px; font-size: 15px; }
   .hero > .composer { order: 3; }
@@ -1266,11 +1273,10 @@ input:focus, input:focus-visible { outline: none; }
   /* Composer */
   .composer { padding: 12px 10px 10px; border-radius: 22px; gap: 10px; }
   .composer-input { font-size: 16px; padding: 2px 6px; max-height: 30dvh; }
-  .tool-btn, .send-btn { width: 36px; height: 36px; }
-  .tool-btn { border-radius: 10px; }
-  .send-btn { border-radius: 10px; }
-  .composer-left, .composer-right { gap: 4px; }
-  .model-select { height: 36px; padding: 0 6px; font-size: 13px; }
+  .tool-btn, .send-btn { width: 34px; height: 34px; }
+  .tool-btn, .send-btn { border-radius: 10px; }
+  .composer-left, .composer-right { gap: 2px; }
+  .model-select { height: 34px; padding: 0 6px; font-size: 14px; }
   .model-tier { display: none; }
 
   /* Chat */

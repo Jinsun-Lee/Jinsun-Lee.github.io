@@ -394,8 +394,8 @@ function setupComposer(input, onSubmit) {
   };
   input.addEventListener("input", sync);
   input.addEventListener("keydown", (e) => {
-    // 모바일 키보드의 Enter는 줄바꿈, 데스크톱은 전송
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !isNarrow()) {
+    // Enter 전송, Shift+Enter 줄바꿈 (모바일 키보드의 '보내기' 키도 전송)
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
       submit();
     }
